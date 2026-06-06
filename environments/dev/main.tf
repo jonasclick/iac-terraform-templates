@@ -16,7 +16,7 @@ module "cosmos_db" {
 
     # Resouce Specific VARS
     partition_key_paths = var.partition_key_paths
-    function_app_identity_principal_id = module.func_app.azurerm_linux_function_app_identity_principal_id
+    function_app_identity_principal_id = module.func_app.identity_principal_id
 }
 
 module "storage_account" {
@@ -52,11 +52,11 @@ module "func_app" {
     location_abbreviation = var.location_abbreviation
 
     # Resouce Specific VARS
-    service_plan_id = module.app_service_plan.service_plan_id
-    storage_account_name = module.storage_account.storage_account_name
-    storage_account_access_key = module.storage_account.storage_account_access_key
+    service_plan_id = module.app_service_plan.id
+    storage_account_name = module.storage_account.name
+    storage_account_access_key = module.storage_account.primary_access_key
 
-    cosmos_db_endpoint = module.cosmos_db.cosmos_db_endpoint
-    cosmos_db_name = module.cosmos_db.cosmos_db_name
-    cosmos_db_container_name = module.cosmos_db.cosmos_db_container_name
+    cosmos_db_endpoint = module.cosmos_db.endpoint
+    cosmos_db_name = module.cosmos_db.name
+    cosmos_db_container_name = module.cosmos_db.container_name
 }
