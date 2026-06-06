@@ -1,4 +1,4 @@
-resource "azurerm_linux_function_app" "example" {
+resource "azurerm_linux_function_app" "func_app" {
   name                = "${var.environment}-${var.location_abbreviation}-${var.project_abbreviation}-funcapp01"
   resource_group_name = var.resource_group_name
   location            = var.location
