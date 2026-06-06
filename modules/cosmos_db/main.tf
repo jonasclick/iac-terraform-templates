@@ -37,7 +37,7 @@ resource "azurerm_cosmosdb_sql_container" "container" {
   resource_group_name = var.resource_group_name
   account_name        = azurerm_cosmosdb_account.cosmosdb_acc.name
   database_name       = azurerm_cosmosdb_sql_database.nosql_db.name
-  partition_key_paths = ["/${var.partition_key_paths}"] 
+  partition_key_paths = ["/${var.partition_key_paths}"]
 }
 
 # RBAC: Permission for the Function App on Cosmos DB (Data Reader/Writer)

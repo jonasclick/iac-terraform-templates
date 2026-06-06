@@ -1,12 +1,12 @@
 # COSMOS-DB SPECIFIC VARS
 variable "partition_key_paths" {
-  type = string
+  type        = string
   description = "To guarantee atomic transactions within a group, database entries need to be grouped. Provide document json key which determines the group."
 }
 
 variable "function_app_identity_principal_id" {
-    type = number
-    description = "Required for function app to get RBAC permission on Cosmos DB (Data Reader/Writer)"
+  type        = number
+  description = "Required for function app to get RBAC permission on Cosmos DB (Data Reader/Writer)"
 }
 
 # GENERAL VARS

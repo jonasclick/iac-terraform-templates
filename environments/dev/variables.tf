@@ -1,4 +1,6 @@
-# GENERAL VARS
+# THIS IS THE ONLY PLACE YOU NEED TO SPECIFY YOUR NAMING,
+# it will then get passed on through the whole infrastrcture
+
 variable "project_abbreviation" {
   type        = string
   default     = "zgcn"
@@ -24,3 +26,10 @@ variable "location_abbreviation" {
 }
 
 # Resource Group Name omitted here, as it gets dynamically generated inside main.tf
+
+# COSMOS DB CONFIG
+variable "partition_key_paths" {
+    type = string
+    default = "associationId" # This key needs to have the same vaule on every db entry that requires atomic transactions amongst each other.
+    description = "To guarantee atomic transactions within a group, database entries need to be grouped. Provide document json key which determines the group."
+}
