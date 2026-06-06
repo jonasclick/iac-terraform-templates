@@ -1,0 +1,9 @@
+output "storage_account_name" {
+    value = azurerm_storage_account.storage.name
+    description = "Name of Storage Account"
+}
+
+output "storage_account_access_key" {
+    value = azurerm_storage_account.storage.primary_access_key
+    description = "Primary Access Key of storage account"
+}
