@@ -10,7 +10,7 @@ variable "storage_account_access_key" {
 }
 
 variable "service_plan_id" {
-  type        = number
+  type        = string
   description = "App Service Plan Id"
 }
 
