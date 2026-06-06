@@ -9,15 +9,15 @@ resource "azurerm_linux_function_app" "example" {
 
   site_config {
     application_stack {
-      node_version = "24" # NODE.js runtime
+      node_version = "24" # Node.js runtime
     }
-    
-    # Easy Auth Konfiguration (Vorschalten des Authentifizierungs-Proxies)
-    auth_settings {
-      enabled          = true
-      unauthenticated_client_action = "RedirectToLoginPage" # Blockiert anonyme Requests direkt am Gateway
-      default_provider = "Google" # Oder "Apple" / "MicrosoftAccount"
-    }
+  }
+
+  # Easy Auth configuration (enables the front-facing authentication proxy)
+  auth_settings {
+    enabled                       = true
+    unauthenticated_client_action = "RedirectToLoginPage" # Blocks anonymous requests directly at the gateway
+    default_provider              = "MicrosoftAccount"    # Or "Apple" / "Google"
   }
 
   # Activate Managed Identity (SystemAssigned generates password-less identity for RBAC)
@@ -27,8 +27,8 @@ resource "azurerm_linux_function_app" "example" {
 
   # ENV vars for the app (no passwords, only endpoints!)
   app_settings = {
-    "COSMOS_DB_ENDPOINT" = azurerm_cosmosdb_account.cosmos.endpoint
-    "COSMOS_DB_NAME"     = azurerm_cosmosdb_sql_database.db.name
-    "COSMOS_CONTAINER"   = azurerm_cosmosdb_sql_container.container.name
+    "COSMOS_DB_ENDPOINT" = var.cosmos_db_endpoint
+    "COSMOS_DB_NAME"     = var.cosmos_db_name
+    "COSMOS_CONTAINER"   = var.cosmos_db_container_name
   }
 }
