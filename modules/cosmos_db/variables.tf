@@ -5,7 +5,7 @@ variable "partition_key_paths" {
 }
 
 variable "function_app_identity_principal_id" {
-  type        = number
+  type        = string
   description = "Required for function app to get RBAC permission on Cosmos DB (Data Reader/Writer)"
 }
 
