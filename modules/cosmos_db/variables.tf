@@ -1,6 +1,3 @@
-# 
-
-
 # GENERAL VARS
 variable "project_abbreviation" {
   type        = string
