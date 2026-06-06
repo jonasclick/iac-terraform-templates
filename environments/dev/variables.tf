@@ -28,8 +28,14 @@ variable "location_abbreviation" {
 # Resource Group Name omitted here, as it gets dynamically generated inside main.tf
 
 # COSMOS DB CONFIG
+variable "database_container_name" {
+  type        = string
+  default     = "TransactionsAndUsers"
+  description = "Name of the container (table) inside the NoSQL database."
+}
+
 variable "partition_key_paths" {
-    type = string
-    default = "associationId" # This key needs to have the same vaule on every db entry that requires atomic transactions amongst each other.
-    description = "To guarantee atomic transactions within a group, database entries need to be grouped. Provide document json key which determines the group."
+  type        = string
+  default     = "associationId" # This key needs to have the same vaule on every db entry that requires atomic transactions amongst each other.
+  description = "To guarantee atomic transactions within a group, database entries need to be grouped. Provide document json key which determines the group."
 }

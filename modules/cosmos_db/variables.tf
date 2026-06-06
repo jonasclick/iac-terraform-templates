@@ -1,4 +1,9 @@
 # COSMOS-DB SPECIFIC VARS
+variable "database_container_name" {
+  type        = string
+  description = "Name of the container (table) inside the NoSQL database."
+}
+
 variable "partition_key_paths" {
   type        = string
   description = "To guarantee atomic transactions within a group, database entries need to be grouped. Provide document json key which determines the group."

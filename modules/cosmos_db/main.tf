@@ -31,9 +31,9 @@ resource "azurerm_cosmosdb_sql_database" "nosql_db" {
   account_name        = azurerm_cosmosdb_account.cosmosdb_acc.name
 }
 
-# Container for Users & Transactions (Shared Partition Key for atomic batches)
+# Database Container (Shared Partition Key for atomic batches)
 resource "azurerm_cosmosdb_sql_container" "container" {
-  name                = "TransactionsAndUsers"
+  name                = var.database_container_name
   resource_group_name = var.resource_group_name
   account_name        = azurerm_cosmosdb_account.cosmosdb_acc.name
   database_name       = azurerm_cosmosdb_sql_database.nosql_db.name
