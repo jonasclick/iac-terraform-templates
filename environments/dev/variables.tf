@@ -1,6 +1,6 @@
 # THIS IS THE ONLY PLACE YOU NEED TO CONFIGURE YOUR ARCHITECTURE,
-# it will then get passed on through the whole infrastrcture
-# in the best case you can leave all other files unmdodified
+# it will then get passed on through the whole infrastructure
+# in the best case you can leave all other files unmodified
 
 variable "project_abbreviation" {
   type        = string
@@ -11,32 +11,30 @@ variable "project_abbreviation" {
 variable "environment" {
   type        = string
   default     = "PLEASE CHANGE"
-  description = "Specifies whether this ressource is used for 'dev', 'test' or 'prod'."
+  description = "Specifies whether this resource is used for 'dev', 'test' or 'prod'."
 }
 
 variable "location" {
   type        = string
   default     = "PLEASE CHANGE"
-  description = "Azure Region, for example 'switzerlandnorth'"
+  description = "AWS region, for example 'eu-central-1'"
 }
 
 variable "location_abbreviation" {
   type        = string
   default     = "PLEASE CHANGE"
-  description = "Azure Region abbreviation (e.g. 'chn' for Switzerland North)"
+  description = "Short region abbreviation used in names (e.g. 'fra' for Frankfurt)"
 }
 
-# Resource Group Name omitted here, as it gets dynamically generated inside main.tf
-
-# COSMOS DB CONFIG
-variable "database_container_name" {
+# DYNAMODB CONFIG
+variable "database_table_name" {
   type        = string
   default     = "PLEASE CHANGE"
-  description = "Name of the container (table) inside the NoSQL database (e.g. 'TransactionsAndUsers')."
+  description = "Name of the DynamoDB table."
 }
 
-variable "partition_key_paths" {
+variable "partition_key_name" {
   type        = string
-  default     = "PLEASE CHANGE" # This key needs to have the same vaule on every db entry that requires atomic transactions amongst each other.
-  description = "To guarantee atomic transactions within a group, database entries need to be grouped. Provide document json key which determines the group. (e.g. companyId)"
+  default     = "PLEASE CHANGE"
+  description = "Partition key attribute name for the DynamoDB table."
 }

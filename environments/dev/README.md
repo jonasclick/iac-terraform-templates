@@ -1,6 +1,6 @@
-# Azure Backend Template
+# AWS Backend Template
 
-This environment contains the current Azure backend template for the repository.
+This environment contains the current AWS backend template for the repository.
 
 It is intentionally minimal and is meant to provide a cheap, quick-to-deploy backend foundation for a new project.
 
@@ -8,38 +8,34 @@ It is intentionally minimal and is meant to provide a cheap, quick-to-deploy bac
 
 The environment composes the following resources:
 
-- resource group
-- Azure Storage Account
-- Linux Consumption App Service Plan
-- Linux Function App
-- Azure Cosmos DB account
-- Cosmos DB SQL database
-- Cosmos DB SQL container
-- Cosmos DB SQL role assignment for the Function App managed identity
+- Lambda function
+- IAM role and inline policy for the Lambda execution role
+- DynamoDB table with on-demand billing
+- Deployment artifact for the Lambda handler
 
 ## How The Stack Fits Together
 
 - `environments/dev/variables.tf` is the main configuration surface.
 - `environments/dev/main.tf` passes those values into the modules.
 - Each module handles one resource type and keeps the naming convention consistent.
-- The Function App uses managed identity and receives Cosmos DB connection details through outputs.
+- The Lambda uses environment variables to receive its DynamoDB table name.
 
 ## Authentication And Access
 
-The template is set up so the backend can support authentication without introducing extra infrastructure:
+The template is set up to keep credentials out of the application code:
 
-- the Function App uses Easy Auth as the front door
-- the Function App uses a system-assigned managed identity
-- Cosmos DB access is granted through Cosmos DB SQL RBAC
+- the Lambda function uses an IAM execution role
+- the Lambda function gets direct access to DynamoDB through an IAM policy
+- DynamoDB uses server-side encryption by default
 
 ## Cost-Oriented Choices
 
 This template prefers lower-cost defaults where possible:
 
-- Azure Functions on a consumption plan
-- Cosmos DB serverless / free-tier oriented setup
+- Lambda on the pay-per-use model
+- DynamoDB on-demand billing
 - minimal resource count
-- no extra networking or gateway components
+- no VPC, NAT gateway, or extra networking components
 
 ## Configuration
 
@@ -49,12 +45,11 @@ The main values you are expected to change live in `environments/dev/variables.t
 - `environment`
 - `location`
 - `location_abbreviation`
-- `database_container_name`
-- `partition_key_paths`
+- `database_table_name`
+- `partition_key_name`
 
 ## Branch
 
 This environment currently lives on:
 
-- `azure/backend-with-cosmosdb-and-azfunctionapp`
-
+- `aws/backend-with-dynamodb-and-lambda`

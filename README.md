@@ -34,21 +34,19 @@ The templates in this repository are organized by Git branch.
 
 Current branches:
 
+- `aws/backend-with-dynamodb-and-lambda`: AWS backend template using a Lambda function, DynamoDB, and serverless-friendly defaults
 - `azure/backend-with-cosmosdb-and-azfunctionapp`: Azure backend template using a Linux Azure Function App, Azure Cosmos DB for NoSQL, a storage account, and a consumption App Service Plan
 
 ## Current Template Shape
 
-The Azure template currently provisions:
+The AWS template currently provisions:
 
-- a resource group
-- a Linux Function App
-- a consumption-based App Service Plan
-- a Storage Account
-- a Cosmos DB account with a NoSQL database and container
-- managed identity-based access from the Function App to Cosmos DB
-- Easy Auth on the Function App for front-facing authentication
+- a Lambda function
+- a DynamoDB table using on-demand billing
+- an IAM role and policy for Lambda access to CloudWatch Logs and DynamoDB
+- a small deployment artifact package for the Lambda handler
 
-The stack is designed to stay simple and low-cost while still supporting authenticated backend APIs.
+The stack is designed to stay simple and low-cost while still supporting an authenticated backend API pattern.
 
 ## How To Use
 
