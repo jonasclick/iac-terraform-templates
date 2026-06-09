@@ -14,6 +14,8 @@ module "dynamodb" {
 
   database_table_name = var.database_table_name
   partition_key_name  = var.partition_key_name
+  read_capacity       = var.read_capacity
+  write_capacity      = var.write_capacity
 }
 
 module "lambda_function" {
@@ -28,4 +30,5 @@ module "lambda_function" {
   function_package_hash = data.archive_file.lambda_package.output_base64sha256
   table_name            = module.dynamodb.table_name
   table_arn             = module.dynamodb.table_arn
+  log_retention_days    = var.log_retention_days
 }

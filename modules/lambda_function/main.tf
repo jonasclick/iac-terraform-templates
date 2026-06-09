@@ -49,7 +49,8 @@ resource "aws_iam_role_policy" "lambda_inline" {
 resource "aws_lambda_function" "func" {
   function_name = "${var.environment}-${var.location_abbreviation}-${var.project_abbreviation}-lambda01"
   role          = aws_iam_role.lambda.arn
-  runtime       = "nodejs20.x"
+  architectures = ["arm64"]
+  runtime       = "nodejs24.x"
   handler       = "handler.handler"
 
   filename         = var.function_package_path
@@ -60,4 +61,14 @@ resource "aws_lambda_function" "func" {
       TABLE_NAME = var.table_name
     }
   }
+}
+
+resource "aws_cloudwatch_log_group" "lambda" {
+  name              = "/aws/lambda/${aws_lambda_function.func.function_name}"
+  retention_in_days = var.log_retention_days
+}
+
+resource "aws_lambda_function_url" "lambda_url" {
+  function_name      = aws_lambda_function.func.function_name
+  authorization_type = "NONE"
 }

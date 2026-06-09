@@ -8,6 +8,16 @@ variable "partition_key_name" {
   description = "Partition key attribute name for the DynamoDB table."
 }
 
+variable "read_capacity" {
+  type        = number
+  description = "Provisioned read capacity units."
+}
+
+variable "write_capacity" {
+  type        = number
+  description = "Provisioned write capacity units."
+}
+
 variable "project_abbreviation" {
   type        = string
   description = "Abbreviation of the project name."

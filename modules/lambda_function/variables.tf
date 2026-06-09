@@ -18,6 +18,11 @@ variable "table_arn" {
   description = "The DynamoDB table ARN."
 }
 
+variable "log_retention_days" {
+  type        = number
+  description = "CloudWatch log retention in days."
+}
+
 variable "project_abbreviation" {
   type        = string
   description = "Abbreviation of the project name."
