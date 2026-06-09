@@ -72,3 +72,19 @@ resource "aws_lambda_function_url" "lambda_url" {
   function_name      = aws_lambda_function.func.function_name
   authorization_type = "NONE"
 }
+
+resource "aws_lambda_permission" "function_url_invoke_url" {
+  statement_id           = "${var.environment}-${var.region_abbreviation}-${var.project_abbreviation}-lambda01-url"
+  action                 = "lambda:InvokeFunctionUrl"
+  function_name          = aws_lambda_function.func.function_name
+  principal              = "*"
+  function_url_auth_type = "NONE"
+}
+
+resource "aws_lambda_permission" "function_url_invoke_function" {
+  statement_id             = "${var.environment}-${var.region_abbreviation}-${var.project_abbreviation}-lambda01-fn"
+  action                   = "lambda:InvokeFunction"
+  function_name            = aws_lambda_function.func.function_name
+  principal                = "*"
+  invoked_via_function_url = true
+}
