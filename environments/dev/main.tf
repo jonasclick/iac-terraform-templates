@@ -7,10 +7,10 @@ data "archive_file" "lambda_package" {
 module "dynamodb" {
   source = "../../modules/dynamodb"
 
-  project_abbreviation  = var.project_abbreviation
-  environment           = var.environment
-  location              = var.location
-  location_abbreviation = var.location_abbreviation
+  project_abbreviation = var.project_abbreviation
+  environment          = var.environment
+  region               = var.region
+  region_abbreviation  = var.region_abbreviation
 
   database_table_name = var.database_table_name
   partition_key_name  = var.partition_key_name
@@ -21,10 +21,10 @@ module "dynamodb" {
 module "lambda_function" {
   source = "../../modules/lambda_function"
 
-  project_abbreviation  = var.project_abbreviation
-  environment           = var.environment
-  location              = var.location
-  location_abbreviation = var.location_abbreviation
+  project_abbreviation = var.project_abbreviation
+  environment          = var.environment
+  region               = var.region
+  region_abbreviation  = var.region_abbreviation
 
   function_package_path = data.archive_file.lambda_package.output_path
   function_package_hash = data.archive_file.lambda_package.output_base64sha256

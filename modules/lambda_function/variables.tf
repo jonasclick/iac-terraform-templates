@@ -33,12 +33,12 @@ variable "environment" {
   description = "Environment name."
 }
 
-variable "location" {
+variable "region" {
   type        = string
-  description = "AWS region."
+  description = "AWS region used only for naming consistency and to keep the module interface aligned with the environment layer."
 }
 
-variable "location_abbreviation" {
+variable "region_abbreviation" {
   type        = string
   description = "Short region abbreviation used in resource names."
 }

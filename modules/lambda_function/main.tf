@@ -10,7 +10,7 @@ data "aws_iam_policy_document" "assume_role" {
 }
 
 resource "aws_iam_role" "lambda" {
-  name               = "${var.environment}-${var.location_abbreviation}-${var.project_abbreviation}-lambda01"
+  name               = "${var.environment}-${var.region_abbreviation}-${var.project_abbreviation}-lambda01"
   assume_role_policy = data.aws_iam_policy_document.assume_role.json
 }
 
@@ -41,16 +41,16 @@ data "aws_iam_policy_document" "lambda_policy" {
 }
 
 resource "aws_iam_role_policy" "lambda_inline" {
-  name   = "${var.environment}-${var.location_abbreviation}-${var.project_abbreviation}-lambda01-policy"
+  name   = "${var.environment}-${var.region_abbreviation}-${var.project_abbreviation}-lambda01-policy"
   role   = aws_iam_role.lambda.id
   policy = data.aws_iam_policy_document.lambda_policy.json
 }
 
 resource "aws_lambda_function" "func" {
-  function_name = "${var.environment}-${var.location_abbreviation}-${var.project_abbreviation}-lambda01"
+  function_name = "${var.environment}-${var.region_abbreviation}-${var.project_abbreviation}-lambda01"
   role          = aws_iam_role.lambda.arn
   architectures = ["arm64"]
-  runtime       = "nodejs24.x"
+  runtime       = "nodejs22.x"
   handler       = "handler.handler"
 
   filename         = var.function_package_path

@@ -14,13 +14,13 @@ variable "environment" {
   description = "Environment label such as dev, test, or prod. This is a naming and safety boundary, not a billing control, but it helps avoid accidentally mixing resources across stages and makes later cleanup much easier."
 }
 
-variable "location" {
+variable "region" {
   type        = string
   default     = "PLEASE CHANGE"
   description = "AWS region where the stack is deployed, for example eu-central-1. Region choice affects latency, service availability, and often the real monthly bill, so keep deployments close to users but avoid duplicating regions unless you need to."
 }
 
-variable "location_abbreviation" {
+variable "region_abbreviation" {
   type        = string
   default     = "PLEASE CHANGE"
   description = "Short region shorthand used in resource names. This does not change AWS behavior, but it keeps names readable and consistent across modules and environments."

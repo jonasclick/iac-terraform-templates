@@ -59,8 +59,8 @@ The main values you are expected to change live in `environments/dev/variables.t
 
 - `project_abbreviation`
 - `environment`
-- `location`
-- `location_abbreviation`
+- `region`
+- `region_abbreviation`
 - `database_table_name`
 - `partition_key_name`
 
